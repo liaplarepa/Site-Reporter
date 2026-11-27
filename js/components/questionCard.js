@@ -79,7 +79,7 @@ function renderTickRow(q, a, ctx) {
         <textarea id="${esc(fieldId)}" class="input input--note" rows="2"
           placeholder="e.g. exclusion zone set up, spotter assigned, work stopped until wind drops"
           >${esc(a.notes)}</textarea>
-        <p class="mitigation__hint" ${missing ? '' : 'hidden'}>Record what has been done to control this hazard.</p>
+        <p class="mitigation__hint" ${missing ? '' : 'hidden'}>Required: record what has been done to control this hazard.</p>
       </div>` : ''}
     </div>`);
 

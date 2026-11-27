@@ -104,6 +104,25 @@ export function canMarkSectionNotApplicable(section) {
     && section.questions.some((q) => !q.isHeading);
 }
 
+// ---------------------------------------------------------------------------
+// Hazards (V2). A hazard tick is a declaration, not a task: an unticked hazard
+// is simply not present and never counts as outstanding. A ticked hazard is
+// only complete once its mitigating action has been written.
+// ---------------------------------------------------------------------------
+
+function isTicked(answers, q) {
+  return statusOf(answers, q) === AnswerStatus.DONE;
+}
+
+function isMitigated(answers, q) {
+  return !!(answers[q.id]?.notes ?? '').trim();
+}
+
+/** Ticked hazards still waiting for a mitigating action. */
+export function unmitigatedHazards(section, answers) {
+  return section.questions.filter((q) => q.mitigation && isTicked(answers, q) && !isMitigated(answers, q));
+}
+
 export function sectionStatus(section, answers) {
   if (sectionNotApplicable(section, answers)) return SectionStatus.NOT_APPLICABLE;
 
@@ -116,7 +135,7 @@ export function sectionStatus(section, answers) {
     ? checkable.length > 0 && checkable.every((q) => isSettled(statusOf(answers, q)))
     : required.every((q) => isSettled(statusOf(answers, q)));
 
-  if (allAnswered) return SectionStatus.COMPLETE;
+  if (allAnswered && unmitigatedHazards(section, answers).length === 0) return SectionStatus.COMPLETE;
   if (anyAnswered) return SectionStatus.IN_PROGRESS;
   return SectionStatus.NOT_STARTED;
 }
@@ -133,14 +152,26 @@ export function allRequiredComplete(sections, answers) {
 }
 
 /** Answered questions plus each satisfied photo/video requirement. */
+/** Photo / video only count while the question is not marked N/A. */
+function mediaCounts(answers, q) {
+  return statusOf(answers, q) !== AnswerStatus.NOT_REQUIRED;
+}
+
+/** Answered questions plus each satisfied photo/video requirement. */
 export function answeredCount(section, answers) {
   let count = 0;
   for (const q of section.questions) {
     if (q.isHeading) continue;
     const a = answers[q.id];
-    if ((a?.status ?? AnswerStatus.UNANSWERED) !== AnswerStatus.UNANSWERED) count++;
-    if (q.photoRequired && a?.photoTaken) count++;
-    if (q.videoRequired && a?.videoTaken) count++;
+    if (q.mitigation) {
+      if (isTicked(answers, q) && isMitigated(answers, q)) count++;
+      continue;
+    }
+    if (statusOf(answers, q) !== AnswerStatus.UNANSWERED) count++;
+    if (mediaCounts(answers, q)) {
+      if (q.photoRequired && a?.photoTaken) count++;
+      if (q.videoRequired && a?.videoTaken) count++;
+    }
   }
   return count;
 }
@@ -149,8 +180,26 @@ export function requiredCount(section) {
   return section.questions.filter((q) => !q.isOptional && !q.isHeading).length;
 }
 
-export function totalItems(section) {
-  return section.questions
-    .filter((q) => !q.isHeading)
-    .reduce((sum, q) => sum + 1 + (q.photoRequired ? 1 : 0) + (q.videoRequired ? 1 : 0), 0);
+/**
+ * Items to complete, so the progress bar reaches 100% when the section is done:
+ *   - required questions, plus their photo/video unless marked N/A
+ *   - optional questions only once answered (skipping one is fine)
+ *   - hazards only when ticked (an unticked hazard is simply not present)
+ */
+export function totalItems(section, answers = {}) {
+  let total = 0;
+  for (const q of section.questions) {
+    if (q.isHeading) continue;
+    if (q.mitigation) {
+      if (isTicked(answers, q)) total++;
+      continue;
+    }
+    if (q.isOptional && statusOf(answers, q) === AnswerStatus.UNANSWERED) continue;
+    total++;
+    if (mediaCounts(answers, q)) {
+      if (q.photoRequired) total++;
+      if (q.videoRequired) total++;
+    }
+  }
+  return total;
 }

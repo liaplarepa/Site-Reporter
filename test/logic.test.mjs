@@ -74,6 +74,28 @@ check('progress counts each photo and video requirement as its own item', () => 
   assert.equal(answeredCount(s, partial), 2);
 });
 
+check('unticked hazards do not count; ticked ones need a mitigating action', () => {
+  const s = section('h', [
+    question({ id: 'r', surveyId: 's', section: 'h', title: 'Required' }),
+    question({ id: 'h1', surveyId: 's', section: 'h', title: 'Hazard 1', checkboxes: true,
+      yesButton: false, noButton: false, isOptional: true, mitigation: true }),
+    question({ id: 'h2', surveyId: 's', section: 'h', title: 'Hazard 2', checkboxes: true,
+      yesButton: false, noButton: false, isOptional: true, mitigation: true }),
+  ]);
+  const done = { ...Object.fromEntries([answered('r', AnswerStatus.DONE)]) };
+  assert.equal(sectionStatus(s, done), SectionStatus.COMPLETE);
+  assert.equal(totalItems(s, done), 1);
+
+  const ticked = { ...done, ...Object.fromEntries([answered('h1', AnswerStatus.DONE)]) };
+  assert.equal(sectionStatus(s, ticked), SectionStatus.IN_PROGRESS);
+  assert.equal(totalItems(s, ticked), 2);
+  assert.equal(answeredCount(s, ticked), 1);
+
+  const mitigated = { ...done, ...Object.fromEntries([answered('h1', AnswerStatus.DONE, { notes: 'Barriers up' })]) };
+  assert.equal(sectionStatus(s, mitigated), SectionStatus.COMPLETE);
+  assert.equal(answeredCount(s, mitigated), 2);
+});
+
 check('safety section is built with the expected shape', () => {
   const s = buildSafetySection('survey_x');
   assert.equal(s.id, SAFETY_SECTION_ID);

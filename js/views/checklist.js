@@ -104,7 +104,7 @@ function paintRibbon(root) {
     const status = sectionStatus(section, answers);
     const active = section.id === currentSectionId;
     const answered = answeredCount(section, answers);
-    const total = totalItems(section);
+    const total = totalItems(section, answers);
 
     let badge = '';
     if (status === SectionStatus.NOT_APPLICABLE) {
@@ -127,7 +127,16 @@ function paintRibbon(root) {
     tab.addEventListener('click', () => state.navigateToSection(tab.dataset.section));
   });
 
-  ribbon.querySelector('.is-active')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  // Centre the active tab by scrolling the ribbon sideways only, and only when
+  // the active section changes. scrollIntoView() also scrolls the page, and the
+  // ribbon repaints on every saved keystroke, so on a phone with the keyboard
+  // open the page used to jump while the user typed.
+  const activeTab = ribbon.querySelector('.is-active');
+  if (activeTab && ribbon.dataset.centred !== currentSectionId) {
+    ribbon.dataset.centred = currentSectionId;
+    const left = activeTab.offsetLeft - (ribbon.clientWidth - activeTab.offsetWidth) / 2;
+    ribbon.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+  }
 }
 
 function paintProgress(root) {
@@ -141,7 +150,7 @@ function paintProgress(root) {
   }
 
   const answered = answeredCount(section, state.state.answers);
-  const total = totalItems(section);
+  const total = totalItems(section, state.state.answers);
   if (total === 0) { host.innerHTML = ''; host.hidden = true; return; }
   host.hidden = false;
 
