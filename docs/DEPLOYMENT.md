@@ -170,13 +170,12 @@ records. Preferences are schemaless key/value in localStorage.
 
 ## Third-party dependencies and recurring costs
 
-**No recurring cost, no runtime dependency.** No npm packages, no CDN, no
-webfont service, no analytics, no SDKs, no telemetry.
+**No recurring cost.** No npm packages, no analytics, no SDKs, no telemetry.
+The only external request is Google Fonts for the Redpath typefaces.
 
-Two open-licence typefaces are vendored into `fonts/` (Montserrat and Barlow
-Condensed, both SIL OFL 1.1 — redistribution permitted). If the company's Adobe
-licence is used to substitute the specified Acumin face, that subscription
-becomes the one recurring cost; see `BRAND-COMPLIANCE.md` section 4.
+The Redpath typefaces, Gabarito and Outfit, are open-licence (SIL OFL 1.1) and
+load from Google Fonts. Montserrat (also OFL) is vendored into `fonts/` as the
+offline fallback. See `BRAND.md`.
 
 The only other recurring costs are the HTTPS hosting and the identity platform
 the company already pays for.

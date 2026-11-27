@@ -16,12 +16,13 @@ support needs. (The app holds no API tokens at all — it calls no services.)
 
 ## Sign-in
 
-The app opens on a sign-in screen. The credentials are **shared across the whole
+The app opens on a sign-in screen (currently switched off — see `SKIP_LOGIN`
+in `js/auth.js`). The credentials are **shared across the whole
 service team** and are the same on every device:
 
 ```text
-Username: ATCUSER
-Password: ATC1234
+Username: redpath
+Password: redpath
 ```
 
 A session lasts 12 hours, then the app asks again. **Settings → Account** shows
@@ -125,7 +126,7 @@ photo was not recorded. Almost always device storage — check Diagnostics →
 Surveys are per-device. There is no central library, because there is no
 backend.
 
-* The **Turntable Service Checklist** is built into the app and re-seeded on
+* The **Greenhouse Build Checklist** is built into the app and re-seeded on
   every launch. It cannot be deleted, and editing it means changing
   `js/seeder.js` and bumping `SEED_VERSION`.
 * Any other survey is distributed as a CSV. Email it, or drop it on a share;
@@ -161,14 +162,14 @@ error categories should be added at the `js/api.js` seam.
 
 ## Onboarding a new technician
 
-1. Confirm they have completed turntable service training. The sign-in gate
+1. Confirm they have completed the Redpath site induction. The sign-in gate
    assumes this check happened here, not in the app.
 2. Send the production URL (or the printed QR code) and `INSTALL.md`.
 3. Give them the shared credentials verbally or through the company password
    manager — not in the same message as the URL.
 4. They install, open and sign in.
-5. **Settings → Inspector name** — their name; **Site ID** as needed per job.
-6. The Turntable Service Checklist is already selected; they can start.
+5. **Settings → Crew Leader name** — their name; **Site ID** as needed per job.
+6. The Greenhouse Build Checklist is already selected; they can start.
 
 ## Offboarding
 

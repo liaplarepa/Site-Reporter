@@ -69,24 +69,27 @@ Run against `http://localhost:8123`, 375 x 812 mobile viewport.
 | Service worker registers and takes control | Pass |
 | Console errors during the full run | **None** |
 
-### Brand and sign-in verification (added in 2.2.0)
+### Brand verification (V2, Redpath)
 
 | Check | Result |
 |---|---|
-| Montserrat 400/600 and Barlow Condensed 600/700 italic load from `fonts/` | Pass |
-| Body text renders in Montserrat; buttons, headings and tabs in the display face, italic uppercase | Pass |
-| Top bar and ribbon render Independence `#425563`; `theme-color` meta matches | Pass |
-| Dark theme ground `#10181F`, bar `#16202A`; `theme-color` follows | Pass |
+| Body text renders in Gabarito, headings and buttons in Outfit; Montserrat when offline | Pass |
+| Headings sentence case, buttons Title Case, no italic capitals | Pass |
+| Top bar and ribbon render Redpath red `#A21B22`; `theme-color` meta matches | Pass |
+| Light ground is Redpath cream `#F4EDDF`; dark theme bar `#720014` | Pass |
 | Sun mode forces a white ground with black text | Pass |
-| Brand symbol renders in the top bar (mono white) | Pass |
-| Full lockup renders on the launch screen, reversed to white | Pass |
-| Done button: CG Blue `#0076A8` unselected → Spiro `#22C4FB` + 2px border selected | Pass |
-| Not-started ribbon badge uses Jet Stream, not Flame (contrast) | Pass |
-| Completion tick is Spiro on a white tab label | Pass |
-| PDF export header carries the real lockup and brand type | Pass |
-| Contrast: every rendered colour pair measured at ≥4.5:1, or ≥3:1 for icons | Pass — table in `BRAND-COMPLIANCE.md` |
+| Redpath icon renders in the top bar on a cream tile | Pass |
+| Favicon and install icons are the Redpath icon on cream | Pass |
+| Answer buttons: grey until chosen, light yellow `#FBE7A3` with amber border and tick when chosen | Pass |
+| Ticked Step 2 hazard opens a "Mitigating action for this hazard" field | Pass |
+| PDF export header carries the Redpath wordmark | Not yet checked |
+
+### Sign-in verification (gate currently skipped)
+
+| Check | Result |
+|---|---|
 | Correct credentials sign in; session written | Pass |
-| Username is case-insensitive (`atcuser` accepted) | Pass |
+| Username is case-insensitive (`REDPATH` accepted) | Pass |
 | Wrong password rejected with an actionable message; stays on the gate | Pass |
 | Wrong username rejected | Pass |
 | Password reveal toggle works both ways | Pass |
@@ -206,6 +209,6 @@ this is signed off (stage 8).
 Two questions to ask specifically, because both are judgement calls this build
 made on the customer's behalf:
 
-* Does **Spiro Disco Ball (cyan) reading as "done"** work for technicians used
-  to green? The brand palette has no green — see `BRAND-COMPLIANCE.md`.
+* Does **light yellow reading as "chosen"** work for crews used to green?
+  The Redpath palette has no green — see `BRAND.md`.
 * Is the **12-hour sign-in session** the right length for real shifts?

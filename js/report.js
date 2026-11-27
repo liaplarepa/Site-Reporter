@@ -24,7 +24,7 @@ export function generateReport(sections, answers, inspectorName, siteId) {
   const line = (s = '') => out.push(s);
 
   line('========================================');
-  line('       TURNTABLE SERVICE REPORT');
+  line('         REDPATH SITE REPORT');
   line('========================================');
   line(`Date:          ${formatDate(now)}`);
   if (inspectorName.trim()) line(`Crew Leader:   ${inspectorName}`);

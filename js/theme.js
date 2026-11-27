@@ -7,8 +7,8 @@
 import { settings } from './settings.js';
 import { ThemeMode } from './logic.js';
 
-// Matches --chrome in css/app.css: Independence in light and sun mode, a
-// darkened gunmetal in dark mode.
+// Matches --chrome in css/app.css: Redpath red in light and sun mode, the
+// darker brand red in dark mode.
 const CHROME = { light: '#A21B22', dark: '#720014' };
 
 export function applyTheme() {

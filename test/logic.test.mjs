@@ -79,32 +79,28 @@ check('safety section is built with the expected shape', () => {
   assert.equal(s.id, SAFETY_SECTION_ID);
   assert.ok(s.questions.length > 40, 'safety section should carry the full Take 5');
   assert.ok(s.questions.some((q) => q.isSignOff), 'needs a sign-off question');
-  // Steps 4 and 5 are mandatory ticks - isolation must never be optional.
-  const isolation = s.questions.find((q) => q.id === 'safety_s4_q1');
-  assert.equal(isolation.isOptional, false);
-  assert.equal(isolation.checkboxes, true);
+  // Steps 4 and 5 are mandatory ticks - locating services must never be optional.
+  const services = s.questions.find((q) => q.id === 'safety_s4_q1');
+  assert.equal(services.isOptional, false);
+  assert.equal(services.checkboxes, true);
+  // Step 2 hazards ask for a mitigating action.
+  assert.ok(s.questions.filter((q) => q.mitigation).length >= 20);
   // Every id is unique, or answers would collide.
   assert.equal(new Set(s.questions.map((q) => q.id)).size, s.questions.length);
   // Sort order is dense and ascending.
   s.questions.forEach((q, i) => assert.equal(q.sortOrder, i));
 });
 
-check('default survey seeds unique ids and sane defaults', () => {
+check('default survey seeds unique ids and no safety questions', () => {
   const qs = buildDefaultQuestions();
-  assert.ok(qs.length > 40);
   assert.equal(new Set(qs.map((q) => q.id)).size, qs.length);
-  const enclosure = qs.find((q) => q.id === 'svc_q003');
-  assert.equal(enclosure.yesText, 'Pass');
-  assert.equal(enclosure.noText, 'Issue');
-  assert.equal(enclosure.checkboxes, true);
-  assert.equal(enclosure.photoRequired, true);
-  assert.equal(qs.find((q) => q.id === 'svc_q010').yesText, 'Done');
   // No safety questions leak into the database-backed survey.
   assert.equal(qs.filter((q) => q.section === SAFETY_SECTION_ID).length, 0);
 });
 
 check('CSV export/import round-trips every field', () => {
-  const original = buildDefaultQuestions();
+  // The safety section exercises every question type and multi-line text.
+  const original = buildSafetySection('service_survey').questions;
   const csv = exportSurveyCsv(original);
   const { questions: parsed, skippedRows } = parseSurveyCsv(csv, 'service_survey');
   assert.equal(skippedRows, 0);

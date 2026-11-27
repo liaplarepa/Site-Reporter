@@ -12,7 +12,7 @@
 // prompt. User data lives in IndexedDB / localStorage and is never touched
 // here, so an update can never discard unsynchronised field records.
 
-const CACHE_VERSION = '2026.11.27.4';
+const CACHE_VERSION = '2026.11.27.5';
 const CACHE_NAME = `site-reporter-${CACHE_VERSION}`;
 
 const SHELL = [
@@ -61,8 +61,6 @@ const SHELL = [
   'fonts/montserrat-400.woff2',
   'fonts/montserrat-600.woff2',
   'fonts/montserrat-700.woff2',
-  'fonts/barlow-condensed-600-italic.woff2',
-  'fonts/barlow-condensed-700-italic.woff2',
 ];
 
 self.addEventListener('install', (event) => {

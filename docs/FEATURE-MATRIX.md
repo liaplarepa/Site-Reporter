@@ -66,7 +66,7 @@ Risk: **L**ow / **M**edium / **H**igh.
 | Existing feature | Current implementation | PWA supported | Changes required | Risk |
 |---|---|---|---|---|
 | Survey list, select, start | Compose + Room | Yes | IndexedDB `surveys` / `questions` stores | L |
-| Built-in "Turntable Service Checklist" seed | `SurveySeeder` (Kotlin data) | Yes | Ported verbatim to `js/seeder.js`, same ids and `SEED_VERSION` | L |
+| Built-in survey seed | `SurveySeeder` (Kotlin data) | Yes | `js/seeder.js` seeds the "Greenhouse Build Checklist", currently with no sections of its own | L |
 | Mandatory Take 5 safety section | `SafetySection` (code, not DB) | Yes | Ported verbatim to `js/safety.js`, still prepended to every survey | L |
 | Question types (heading, Yes/No, done-only, tick row, tick options, sign-off) | Compose `QuestionCard` | Yes | `js/components/questionCard.js` | L |
 | Section status / progress rules | `ChecklistLogic` | Yes | Ported to `js/logic.js`, covered by `test/logic.test.mjs` | L |
@@ -92,7 +92,7 @@ Risk: **L**ow / **M**edium / **H**igh.
 | Android back button / nav graph | Navigation Compose | Yes | Hash routing; the hardware/browser Back button works | L |
 | Install without app store | APK sideload | Yes | This is the point of the migration | L |
 | Sign-in | **None** — the Android app opened straight into the checklist | **New** | Shared credential checked client-side, 12-hour session, sign-out in Settings. Weak by construction; see above | M |
-| Brand identity | Material 3 Indigo, system fonts | **New** | Australian Turntables palette, typography and logo per the 2025 style guide. See `BRAND-COMPLIANCE.md` | L |
+| Brand identity | Material 3 Indigo, system fonts | **New** | Redpath palette, typography and logo from redpath.com.au. See `BRAND.md` | L |
 | Automatic updates | Manual APK | **New** | Service worker + in-app "Update Now" prompt | L |
 
 ### Not applicable (absent from the Android app)
@@ -177,7 +177,6 @@ argument for adding one later.
 5. **Sign-in model.** The shared credential cannot say who completed a
    checklist. If per-technician attribution is an audit requirement, that needs
    the identity platform and a backend. Today the report carries whatever the
-   technician typed into "Inspector name", which is unverified.
-6. **Brand sign-off.** Four items in `BRAND-COMPLIANCE.md` section 7 need the
-   brand team: the Acumin licence, two accessibility shades, the status-colour
-   convention, and the application name.
+   technician typed into "Crew Leader name", which is unverified.
+6. **Brand sign-off.** The open items in `BRAND.md` need the Redpath brand
+   owner: the answer-button yellow, the status colours and the application name.

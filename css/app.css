@@ -14,8 +14,8 @@
 
 /* ------------------------------------------------------------------ fonts */
 
-/* Body text - Montserrat, the guide's "text box, small texts" face (page 10).
-   Self-hosted latin subset so the app renders correctly with no network. */
+/* Montserrat is self-hosted as the offline fallback for the Redpath faces
+   (Gabarito and Outfit load from Google Fonts when online). */
 @font-face {
   font-family: 'Montserrat';
   font-style: normal;
@@ -38,22 +38,6 @@
   src: url('../fonts/montserrat-700.woff2') format('woff2');
 }
 
-/* Barlow Condensed is no longer used by V2 (Outfit replaced it); kept so the
-   files still resolve if anything references them. */
-@font-face {
-  font-family: 'Barlow Condensed';
-  font-style: italic;
-  font-weight: 600;
-  font-display: swap;
-  src: url('../fonts/barlow-condensed-600-italic.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Barlow Condensed';
-  font-style: italic;
-  font-weight: 700;
-  font-display: swap;
-  src: url('../fonts/barlow-condensed-700-italic.woff2') format('woff2');
-}
 
 /* ----------------------------------------------------------------- tokens */
 
@@ -86,18 +70,9 @@
   --rp-orange: #c2410c;
   --rp-orange-shade: #9a3412;
 
-  /* Legacy names still referenced through the stylesheet, mapped onto the
-     Redpath palette. */
-  --independence: var(--rp-red);
-  --cg-blue: var(--rp-red-muted);
-  --philippine-gray: var(--rp-zinc);
-  --dark-gunmetal: var(--rp-ink);
-  --jet-stream: #f1e6d4;
-  --spiro: #ffffff;
-  --deep-saffron: var(--rp-amber);
-  --flame: var(--rp-orange);
-  --flame-shade: var(--rp-orange-shade);
-  --saffron-shade: var(--rp-amber-shade);
+  /* Supporting shades. */
+  --rp-cream-soft: #f1e6d4;              /* light text on the red top bar */
+  --rp-on-red: #ffffff;
 
   /* Semantic roles. */
   --chrome: var(--rp-red);                /* top bar + section ribbon */
@@ -287,7 +262,7 @@ body {
   text-transform: none;
   letter-spacing: 0.05em;
   font-size: 13px;
-  color: var(--jet-stream);
+  color: var(--rp-cream-soft);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -314,8 +289,8 @@ body {
   gap: 4px;
   padding: 3px 10px;
   border-radius: var(--pill);
-  background: var(--deep-saffron);
-  color: var(--dark-gunmetal);
+  background: var(--rp-amber);
+  color: var(--rp-ink);
   font-family: var(--font-display);
   font-style: normal;
   font-weight: 700;
@@ -360,9 +335,9 @@ body {
   cursor: pointer;
 }
 .tab__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 130px; }
-.tab.is-active { background: #fff; color: var(--cg-blue); font-weight: 700; }
-.tab__done .icon { width: 16px; height: 16px; color: var(--spiro); }
-.tab.is-active .tab__done .icon { color: var(--cg-blue); }
+.tab.is-active { background: #fff; color: var(--rp-red-muted); font-weight: 700; }
+.tab__done .icon { width: 16px; height: 16px; color: var(--rp-on-red); }
+.tab.is-active .tab__done .icon { color: var(--rp-red-muted); }
 
 .tab__badge {
   padding: 1px 7px;
@@ -371,11 +346,11 @@ body {
   font-weight: 700;
   font-style: normal;
   letter-spacing: 0;
-  color: var(--dark-gunmetal);
+  color: var(--rp-ink);
 }
-.tab__badge--progress { background: var(--deep-saffron); }
-.tab__badge--todo { background: var(--jet-stream); color: var(--dark-gunmetal); }
-.tab.is-active .tab__badge--todo { background: var(--independence); color: #fff; }
+.tab__badge--progress { background: var(--rp-amber); }
+.tab__badge--todo { background: var(--rp-cream-soft); color: var(--rp-ink); }
+.tab.is-active .tab__badge--todo { background: var(--rp-red); color: #fff; }
 
 /* -------------------------------------------------------------- progress */
 
@@ -474,7 +449,7 @@ body {
   border-radius: var(--radius-sm);
   background: var(--surface);
 }
-.nabanner--on { border-color: var(--cg-blue); background: color-mix(in srgb, var(--cg-blue) 8%, var(--surface)); }
+.nabanner--on { border-color: var(--rp-red-muted); background: color-mix(in srgb, var(--rp-red-muted) 8%, var(--surface)); }
 /* Stacks on narrow screens so neither the copy nor the button gets squeezed. */
 @media (max-width: 419px) { .nabanner { flex-direction: column; align-items: stretch; gap: 10px; } }
 .nabanner__text { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -486,7 +461,7 @@ body {
 .card--na { opacity: 0.45; }
 .card--na .btn, .card--na .input { pointer-events: none; }
 
-.tab__badge--na { background: var(--independence); color: #fff; }
+.tab__badge--na { background: var(--rp-red); color: #fff; }
 
 /* Optional questions get a faint tint - visible at a glance, well short of
    affecting text contrast in either theme. */
@@ -510,7 +485,7 @@ body {
 .card__desc { margin: -4px 0 0; font-size: 13px; line-height: 1.5; color: var(--on-surface-muted); }
 
 .heading { display: flex; gap: 10px; padding: 10px 2px 2px; }
-.heading__bar { flex: 0 0 4px; border-radius: var(--pill); background: var(--cg-blue); }
+.heading__bar { flex: 0 0 4px; border-radius: var(--pill); background: var(--rp-red-muted); }
 .heading__text h3 {
   margin: 0;
   font-family: var(--font-display);
@@ -526,8 +501,7 @@ body {
 
 /* --------------------------------------------------------------- buttons */
 
-/* Style guide page 13: "playful and modern circular containers". CTAs are
-   pills; labels use the display face in capitals. */
+/* Buttons are pills; labels use the display face in Title Case. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -558,11 +532,11 @@ body {
 .btn--text {
   min-height: 40px;
   padding: 8px 12px;
-  color: var(--cg-blue);
+  color: var(--rp-red-muted);
   align-self: flex-start;
   font-size: 15px;
 }
-.btn--danger { background: var(--flame-shade); color: #fff; }
+.btn--danger { background: var(--rp-orange-shade); color: #fff; }
 .btn--danger-text { color: var(--error-text); }
 
 .answer-row { display: flex; gap: 8px; }
@@ -610,7 +584,7 @@ body {
 :root[data-theme="dark"] .mitigation.is-missing .input { background: #2e2715; }
 .mitigation__hint { margin: 4px 0 0; font-size: 13px; color: var(--warn-text); }
 
-.btn--note { color: var(--cg-blue); }
+.btn--note { color: var(--rp-red-muted); }
 
 /* ------------------------------------------------------------- tick rows */
 
@@ -628,7 +602,7 @@ body {
   flex: 0 0 auto;
   width: 22px;
   height: 22px;
-  accent-color: var(--cg-blue);
+  accent-color: var(--rp-red-muted);
 }
 .options { display: flex; flex-direction: column; margin: -4px 0; }
 
@@ -678,7 +652,7 @@ body {
   cursor: pointer;
 }
 .mic:disabled { opacity: 0.4; cursor: default; }
-.mic.is-listening { color: var(--flame); animation: mic-pulse 1.4s ease-in-out infinite; }
+.mic.is-listening { color: var(--rp-orange); animation: mic-pulse 1.4s ease-in-out infinite; }
 
 @keyframes mic-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 
@@ -715,7 +689,7 @@ body {
 .btn--media.is-taken {
   background: var(--done);
   color: var(--on-done);
-  border-color: var(--dark-gunmetal);
+  border-color: var(--rp-ink);
 }
 .btn--media input { position: absolute; width: 0; height: 0; opacity: 0; }
 
@@ -723,7 +697,7 @@ body {
 .btn--toggle.is-taken {
   background: var(--done);
   color: var(--on-done);
-  border: 2px solid var(--dark-gunmetal);
+  border: 2px solid var(--rp-ink);
 }
 
 .thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -746,14 +720,14 @@ body {
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: var(--flame);
+  background: var(--rp-orange);
   color: #fff;
   cursor: pointer;
 }
 .thumb__del .icon { width: 14px; height: 14px; }
 
 .media-note { font-size: 14px; }
-.media-note__saved { color: var(--cg-blue); font-weight: 600; }
+.media-note__saved { color: var(--rp-red-muted); font-weight: 600; }
 
 /* ------------------------------------------------------------- signature */
 
@@ -772,7 +746,7 @@ body {
   inset: 0;
   display: grid;
   place-items: center;
-  color: var(--philippine-gray);
+  color: var(--rp-zinc);
   font-size: 14px;
   pointer-events: none;
 }
@@ -832,7 +806,7 @@ body {
   font-size: 13px;
   text-decoration: none;
 }
-.bottomnav__item.is-active { color: var(--cg-blue); font-weight: 700; }
+.bottomnav__item.is-active { color: var(--rp-red-muted); font-weight: 700; }
 .bottomnav__item .icon { width: 22px; height: 22px; }
 
 .export-safety { margin-top: 8px; }
@@ -848,7 +822,7 @@ body {
   font-weight: 600;
   flex: 0 0 auto;
 }
-.banner--warn { background: var(--deep-saffron); color: var(--dark-gunmetal); }
+.banner--warn { background: var(--rp-amber); color: var(--rp-ink); }
 
 .updatebanner {
   position: fixed;
@@ -859,13 +833,13 @@ body {
   gap: 8px;
   padding: 10px 12px;
   border-radius: var(--radius);
-  background: var(--dark-gunmetal);
+  background: var(--rp-ink);
   color: #fff;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
   font-size: 14px;
 }
 .updatebanner span { flex: 1; }
-.updatebanner .btn--text { color: var(--spiro); }
+.updatebanner .btn--text { color: var(--rp-on-red); }
 
 /* ---------------------------------------------------------------- report */
 
@@ -945,7 +919,7 @@ body {
   text-transform: none;
   letter-spacing: 0.06em;
   font-size: 15px;
-  color: var(--cg-blue);
+  color: var(--rp-red-muted);
 }
 
 .settings__row {
@@ -992,8 +966,8 @@ body {
 .segmented__item:last-child { border-radius: 0 var(--pill) var(--pill) 0; }
 .segmented__item + .segmented__item { border-left: 0; }
 .segmented__item.is-selected {
-  background: var(--cg-blue);
-  border-color: var(--cg-blue);
+  background: var(--rp-red-muted);
+  border-color: var(--rp-red-muted);
   color: #fff;
   font-weight: 700;
 }
@@ -1007,7 +981,7 @@ body {
   background: var(--outline);
   transition: background 150ms ease;
 }
-.switch.is-on { background: var(--cg-blue); }
+.switch.is-on { background: var(--rp-red-muted); }
 .switch__knob {
   display: block;
   width: 24px;
@@ -1050,7 +1024,7 @@ body {
   gap: 12px;
   padding: 12px 16px;
   border-radius: var(--radius-sm);
-  background: var(--dark-gunmetal);
+  background: var(--rp-ink);
   color: #fff;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
   font-size: 14px;
@@ -1063,7 +1037,7 @@ body {
 .toast__action {
   border: 0;
   background: transparent;
-  color: var(--spiro);
+  color: var(--rp-on-red);
   font-family: var(--font-display);
   font-style: normal;
   font-weight: 700;
@@ -1117,7 +1091,7 @@ body {
   font-size: 15px;
 }
 .choice:active { background: var(--surface-2); }
-.choice input { width: 20px; height: 20px; flex: 0 0 auto; accent-color: var(--cg-blue); }
+.choice input { width: 20px; height: 20px; flex: 0 0 auto; accent-color: var(--rp-red-muted); }
 .dialog__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
 
 .menu-scrim { position: fixed; inset: 0; z-index: 90; }
@@ -1172,7 +1146,7 @@ body {
   flex-direction: column;
   min-height: 100dvh;
   padding: calc(20px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom));
-  background: var(--dark-gunmetal);
+  background: var(--rp-ink);
   color: #fff;
   overflow: hidden;
 }
@@ -1200,8 +1174,7 @@ body {
 }
 
 .login__brand { padding-bottom: 4px; }
-/* The lockup wordmark is Independence, which sinks into the dark ground, so
-   the login uses the reversed treatment from style guide page 5. */
+/* The dark red wordmark sinks into the ink ground, so it is reversed here. */
 .brandlockup--login { max-width: 250px; filter: brightness(0) invert(1); }
 
 .login__title {
@@ -1219,18 +1192,18 @@ body {
   margin: 0 0 6px;
   font-size: 14px;
   line-height: 1.55;
-  color: var(--jet-stream);
+  color: var(--rp-cream-soft);
 }
 
 .login__form { display: flex; flex-direction: column; gap: 14px; }
-.login__form .field__label { color: var(--jet-stream); }
+.login__form .field__label { color: var(--rp-cream-soft); }
 .login__form .input {
   background: rgba(255, 255, 255, 0.07);
   border-color: rgba(188, 206, 214, 0.45);
   color: #fff;
 }
 .login__form .input::placeholder { color: rgba(188, 206, 214, 0.55); }
-.login__form .input:focus { outline-color: var(--spiro); }
+.login__form .input:focus { outline-color: var(--rp-on-red); }
 .login__form .btn--filled { margin-top: 4px; font-size: 19px; min-height: 54px; }
 
 .login__password { position: relative; display: block; }
@@ -1246,16 +1219,16 @@ body {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--jet-stream);
+  color: var(--rp-cream-soft);
   cursor: pointer;
 }
-.login__reveal.is-on { color: var(--spiro); }
+.login__reveal.is-on { color: var(--rp-on-red); }
 
 .login__error {
   margin: 0;
   padding: 10px 12px;
   border-radius: var(--radius-sm);
-  border-left: 4px solid var(--deep-saffron);
+  border-left: 4px solid var(--rp-amber);
   background: rgba(252, 143, 46, 0.16);
   color: #ffe2c6;
   font-size: 13.5px;

@@ -1,8 +1,8 @@
 // Sign-in landing page.
 //
-// Shown instead of any other screen until a session exists. Brand treatment
-// follows style guide page 14: Dark Gunmetal ground, outline symbol as a large
-// background element, display type in condensed italic capitals.
+// Shown instead of any other screen until a session exists (skipped in V2,
+// see SKIP_LOGIN in auth.js). Ink ground with the Redpath icon as a large
+// background element.
 
 import { signIn, EXPECTED_USER } from '../auth.js';
 import { esc, icon } from '../ui.js';

@@ -29,7 +29,7 @@ There is no backend. Every byte of user data stays on the device (see
 index.html               app shell: metadata, install hooks, mount points
 manifest.webmanifest     name, icons, standalone display, scope, shortcuts
 sw.js                    service worker: offline shell + versioned updates
-css/app.css              all styling; brand tokens per BRAND-COMPLIANCE.md
+css/app.css              all styling; Redpath brand tokens per BRAND.md
 
 js/
   app.js                 entry point: boot, sign-in gate, hash router, updates
@@ -40,7 +40,7 @@ js/
   -- business logic (no DOM, no browser APIs; unit tested) --
   logic.js               model factories, section status, progress counting
   safety.js              the mandatory Take 5 section, built in code
-  seeder.js              the built-in Turntable Service Checklist
+  seeder.js              the built-in Greenhouse Build Checklist (no sections yet)
   report.js              plain-text draft report
   csv.js                 survey CSV parse / export / template
 
@@ -62,7 +62,7 @@ js/
     settings.js          appearance, inspector, data, about
     diagnostics.js       support and troubleshooting screen
   components/
-    logo.js              Australian Turntables mark, colour and mono variants
+    logo.js              Redpath icon and wordmark
     questionCard.js      the four question renderings
     signature.js         signature pad + serialisation + SVG rendering
 
@@ -110,11 +110,11 @@ the only vendored assets are two open-licence typefaces. Consequences:
 
 * Deployment is "copy the folder to a web server".
 * The whole payload is roughly 500 KB: ~200 KB of application code and CSS,
-  ~170 KB of brand typefaces (latin subset), ~85 KB of icons and logo. It is
+  ~110 KB of fallback typeface (Montserrat, latin subset), ~85 KB of icons and logo. It is
   fetched once and then served from the service-worker cache, so it is well
   inside the mobile-network budget in specification section 21.
-* There is no supply chain to audit or patch, and no recurring licence cost
-  unless the Acumin substitution in `BRAND-COMPLIANCE.md` is taken up.
+* There is no supply chain to audit or patch, and no recurring licence cost.
+  The Redpath faces (Gabarito, Outfit) load from Google Fonts when online.
 * The trade-off: no compile-time type checking. `test/logic.test.mjs` covers the
   logic that would otherwise rely on it, and the code is plain, commented ES2022.
 

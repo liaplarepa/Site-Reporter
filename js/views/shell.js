@@ -18,7 +18,7 @@ export function topBar({ title, subtitle = '', back = false, actions = '' }) {
     <header class="topbar">
       ${back
         ? `<button class="topbar__icon" data-act="back" aria-label="Back">${icon('arrowLeft')}</button>`
-        // Mono mark on the Independence bar, per style guide pages 5-6.
+        // Redpath icon on a cream tile on the red bar.
         : `<span class="topbar__brand">${symbolSvg('mono')}</span>`}
       <div class="topbar__title">
         <strong>${esc(title)}</strong>

@@ -64,14 +64,14 @@ shared technician credentials — they are the same on every device.
 * You stay signed in for **12 hours**, so you sign in once per shift.
 * Signing out never deletes your work. Answers and photos stay on the device.
 
-**Only sign in if you have completed turntable service training.** Do not share
-the credentials outside the service team.
+**Only sign in if you have completed the Redpath site induction.** Do not share
+the credentials outside the crew.
 
 ## First run
 
-The **Turntable Service Checklist** is built in and already selected — you can
-start work immediately. The **Safety** (Take 5) section always comes first and
-must be completed before service work begins.
+The **Greenhouse Build Checklist** is built in and already selected — you can
+start work immediately. The **Safety** (Take 5) section must be completed
+before construction work begins each day.
 
 ## Working offline
 
